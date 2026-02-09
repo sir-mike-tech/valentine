@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Moments</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+      color: #fff;
+    }
+    .container {
+      padding: 20px;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .gallery img:hover {
+      transform: scale(1.1);
+    }
+    .caption {
+      margin-top: 10px;
+      font-size: 1.2rem; /* Increased font size */
+      color: #fff; /* White text for better contrast */
+      background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black background */
+      padding: 10px; /* Add padding around the text */
+      border-radius: 5px; /* Rounded corners for a softer look */
+      text-align: center; /* Center-align the text */
+      max-width: 200px; /* Match the image width */
+      margin: 10px auto; /* Center the caption below the image */
+    }
+    /* Lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(255, 255, 255, 0.5);
+    }
+    .lightbox:target {
+      display: flex;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      color: #fff;
+      text-decoration: none;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .close:hover {
+      background: rgba(255, 255, 255, 0.8);
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Our Moments 💖</h1>
+    <div class="gallery">
+      <div>
+        <a href="#img1">
+          <img src="gallery/hands.jpeg" alt="Memory 1">
+        </a>
+        <p class="caption">The warmth of your hand in mine 💕</p>
+      </div>
+      <div>
+        <a href="#img2">
+          <img src="gallery/date 2.jpeg" alt="Memory 2">
+        </a>
+        <p class="caption">A sunset we’ll never forget 🌅</p>
+      </div>
+      <div>
+        <a href="#img3">
+          <img src="gallery/pesh.jpeg" alt="Memory 3">
+        </a>
+        <p class="caption">Your laughter is my favorite melody 🎶</p>
+      </div>
+      <div>
+        <a href="#img4">
+          <img src="gallery/memory.jpeg" alt="Memory 4">
+        </a>
+        <p class="caption">A memory that will last forever ❤️</p>
+      </div>
+      <div>
+        <a href="#img5">
+          <img src="gallery/1.jpeg" alt="Memory 5">
+        </a>
+        <p class="caption">The beginning of our beautiful journey 🌸</p>
+      </div>
+      <div>
+        <a href="#img6">
+          <img src="gallery/2.jpeg" alt="Memory 6">
+        </a>
+        <p class="caption">Walking side by side, always 🚶‍♂️🚶‍♀️</p>
+      </div>
+      <div>
+        <a href="#img7">
+          <img src="gallery/3.jpeg" alt="Memory 7">
+        </a>
+        <p class="caption">Your smile lights up my world ✨</p>
+      </div>
+      <div>
+        <a href="#img8">
+          <img src="gallery/4.jpeg" alt="Memory 8">
+        </a>
+        <p class="caption">A day filled with love and joy 🌟</p>
+      </div>
+      <div>
+        <a href="#img9">
+          <img src="gallery/5.jpeg" alt="Memory 9">
+        </a>
+        <p class="caption">Our love grows stronger every day 🌹</p>
+      </div>
+      <div>
+        <a href="#img10">
+          <img src="gallery/6.jpeg" alt="Memory 10">
+        </a>
+        <p class="caption">A moment that took our breath away 💫</p>
+      </div>
+      <div>
+        <a href="#img11">
+          <img src="gallery/6.jpeg" alt="Memory 11">
+        </a>
+        <p class="caption">A love story written in the stars 🌌</p>
+      </div>
+      <div>
+        <a href="#img12">
+          <img src="gallery/date 2.jpeg" alt="Memory 12">
+        </a>
+        <p class="caption">Under the stars, we found our forever ✨</p>
+      </div>
+      <div>
+        <a href="#img13">
+          <img src="gallery/memory.jpeg" alt="Memory 13">
+        </a>
+        <p class="caption">A moment of pure bliss 😊</p>
+      </div>
+      <div>
+        <a href="#img14">
+          <img src="gallery/pesh.jpeg" alt="Memory 14">
+        </a>
+        <p class="caption">Together, we are unstoppable 🌍</p>
+      </div>
+      <div>
+        <a href="#img15">
+          <img src="gallery/TSYLER.png" alt="Memory 15">
+        </a>
+        <p class="caption">A bond that grows stronger every day 💞</p>
+      </div>
+      <div>
+        <a href="#img16">
+          <img src="gallery/hands.jpeg" alt="Memory 16">
+        </a>
+        <p class="caption">Forever hand in hand, heart to heart 🤝</p>
+      </div>
+    </div>
+    <button onclick="location.href='index.html'" style="margin-top: 20px; padding: 10px 20px; font-size: 1rem; background-color: #ff6f61; color: #fff; border: none; border-radius: 5px; cursor: pointer;">Back to Main Page</button>
+  </div>
+
+  <!-- Lightbox Modals -->
+  <div id="img1" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/hands.jpeg" alt="Memory 1">
+    <a href="gallery/hands.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img2" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/date 2.jpeg" alt="Memory 2">
+    <a href="gallery/date 2.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img3" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/pesh.jpeg" alt="Memory 3">
+    <a href="gallery/pesh.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img4" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/memory.jpeg" alt="Memory 4">
+    <a href="gallery/memory.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img5" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/1.jpeg" alt="Memory 5">
+    <a href="gallery/1.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img6" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/2.jpeg" alt="Memory 6">
+    <a href="gallery/2.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img7" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/3.jpeg" alt="Memory 7">
+    <a href="gallery/3.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img8" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/4.jpeg" alt="Memory 8">
+    <a href="gallery/4.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img9" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/5.jpeg" alt="Memory 9">
+    <a href="gallery/5.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img10" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/6.jpeg" alt="Memory 10">
+    <a href="gallery/6.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img11" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/6.jpeg" alt="Memory 11">
+    <a href="gallery/6.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img12" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/date 2.jpeg" alt="Memory 12">
+    <a href="gallery/date 2.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img13" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/memory.jpeg" alt="Memory 13">
+    <a href="gallery/memory.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img14" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/pesh.jpeg" alt="Memory 14">
+    <a href="gallery/pesh.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img15" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/TSYLER.png" alt="Memory 15">
+    <a href="gallery/TSYLER.png" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+  <div id="img16" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="gallery/hands.jpeg" alt="Memory 16">
+    <a href="gallery/hands.jpeg" download style="margin-top: 10px; display: inline-block; padding: 10px 20px; background-color: #ff6f61; color: #fff; text-decoration: none; border-radius: 5px; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">Download Image</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Love Note</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cursive', 'Arial', sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+      color: #fff;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap; /* Allow wrapping for smaller screens */
+    }
+    .header img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-right: 20px;
+      border: 3px solid #fff;
+      animation: heartbeat 2s infinite;
+    }
+    h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      padding: 0 10px; /* Add padding for better readability on smaller screens */
+    }
+    .signature {
+      font-style: italic;
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      background-color: #ff6f61;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+    .heart {
+      position: fixed;
+      bottom: 0;
+      width: 20px;
+      height: 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: rise 5s linear infinite;
+    }
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header img {
+        width: 120px; /* Reduce image size */
+        height: 120px;
+        margin-right: 10px;
+      }
+      h1 {
+        font-size: 2.5rem; /* Reduce heading size */
+      }
+      p {
+        font-size: 1rem; /* Reduce paragraph font size */
+      }
+      button {
+        padding: 10px 20px; /* Adjust button size */
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        flex-direction: column; /* Stack image and text vertically */
+      }
+      .header img {
+        margin-right: 0;
+        margin-bottom: 10px; /* Add spacing below the image */
+        width: 100px; /* Further reduce image size */
+        height: 100px;
+      }
+      h1 {
+        font-size: 2rem; /* Further reduce heading size */
+      }
+      p {
+        font-size: 0.9rem; /* Further reduce paragraph font size */
+      }
+      button {
+        padding: 8px 15px; /* Smaller button size */
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="gallery/ultr.png" alt="Sir Mike">
+      <h1>Message From SIR MIKE 💌</h1>
+    </div>
+    <p>“Every moment with you is a treasure. I’m so lucky to have you in my life. Let’s make this Valentine’s Day unforgettable!”</p>
+    <p>“You are my sunshine on the cloudiest days, my rock when the world feels unsteady, and my heart’s greatest joy.”</p>
+    <p>“With every smile, you light up my world. With every laugh, you make my heart sing. I love you more than words can ever express.”</p>
+    <p class="signature">With love, SIR MIKE ❤️</p>
+    <button onclick="location.href='gallery.html'">View Our Memories 💕</button>
+    <p id="countdown" style="font-size: 1.5rem; margin-top: 20px;"></p>
+    
+    <script>
+      const countdownElement = document.getElementById('countdown');
+      const targetDate = new Date('February 14, 2026 00:00:00').getTime();
+
+      setInterval(() => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000)) / 1000);
+
+        countdownElement.innerHTML = `Countdown to Valentine’s Day: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+        if (distance < 0) {
+          countdownElement.innerHTML = "Happy Valentine's Day! ❤️";
+        }
+      }, 1000);
+
+      function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+
+      setInterval(createHeart, 300);
+    </script>
+  </div>
+</body>
+</html>
